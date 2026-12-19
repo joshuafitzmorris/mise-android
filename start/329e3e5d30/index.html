@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-qSQTDO/lVAU2T2bU8nl1oeb9+QL8YWbbaj6GMksYcak='; base-uri 'none'; form-action 'none'">
+<title>KitchenOS for Android</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#1a1b18;font:16px/1.45 system-ui,sans-serif}
+main{max-width:28rem;padding:1.5rem;margin:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;color:#565951;font-size:.82rem}
+header{align-items:center;padding-bottom:1.1rem;border-bottom:1px solid #dddeda}
+strong{font:1.65rem Georgia,serif;letter-spacing:-.06rem;color:#181916}
+h1{font:normal clamp(2.15rem,10vw,3.05rem)/1 Georgia,serif;letter-spacing:-.1rem;margin:1.8rem 0 .7rem}
+h2{display:flex;align-items:center;font-size:1.06rem;font-weight:640;margin:0 0 .55rem;gap:.6rem}
+h2 span{background:#efefec;color:#3b3e36;border-radius:100%;width:1.75rem;height:1.75rem;text-align:center;font:600 .9rem/1.75rem system-ui}
+p{color:#51554e;margin:.4rem 0 .75rem}
+section{border-top:1px solid #e4e4e0;padding:1.25rem 0 .65rem}
+#intro{margin-bottom:1.35rem}
+button,a{font:600 1rem/1.25 system-ui;display:block;width:100%;padding:.86rem .6rem;color:#fff;background:#1a1b18;border:0;border-radius:2rem;text-decoration:none;text-align:center;margin:.45rem 0;cursor:pointer}
+button:disabled{opacity:.67}
+#copy{color:#252620;background:#f1f1ee}
+small{display:block;color:#606358;font-size:.87rem}
+small:not(:empty){margin:.6rem 0}
+footer{padding:1rem 0;border-top:1px solid #dddeda}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><strong style="color:#22211f;display:flex;align-items:center;gap:6px;font-size:17px"><svg xmlns="http://www.w3.org/2000/svg" width="29" height="29" aria-hidden="true" viewBox="0 0 1024 1024">
+  <path id="leaf" fill="#24221F" d="M480 352 C499 319 493 260 484 239 C473 210 522 199 527 228 L531 248 C579 151 663 121 749 148 C806 166 838 183 885 169 C829 263 739 309 645 287 C575 271 538 276 526 354 Z"/>
+  <path id="fruit" fill="#E84419" d="M505 334 C426 291 332 289 256 354 C190 410 166 489 169 578 C174 736 287 881 427 874 C467 872 479 865 505 865 C531 865 549 873 583 874 C732 879 844 737 845 568 C846 479 817 398 748 346 C678 293 594 290 505 334 Z"/>
+  <path id="hands" fill="#FCF9F3" d="M461 562 L346 469 C317 448 347 405 377 426 L506 519 C514 519 522 521 529 525 L700 415 C724 400 747 437 723 452 L551 563 C552 589 531 610 506 610 C480 610 459 588 461 562 Z"/>
+</svg>
+KitchenOS</strong>Android 8+</header>
+<h1 id="title">Your invitation</h1>
+<p id="intro">Open the full private link from your message to set up this phone.</p>
+<div id="steps" hidden>
+<section>
+<h2><span>1</span>Install KitchenOS</h2>
+<p>Open the downloaded file and tap Install. If asked, allow this browser to install it. You can turn that permission off again afterward.</p>
+<button id="install" type="button">Download app · 41 MB</button>
+<small role="status" id="status"></small>
+</section>
+<section>
+<h2><span>2</span>Connect this phone</h2>
+<p>After installing, come back here. Tap Connect, check your name and confirm.</p>
+<a id="join" rel="noreferrer">Connect</a>
+<button id="copy" type="button">Copy invite instead</button>
+<small role="status" id="copied"></small>
+</section>
+<section>
+<h2><span>3</span>Share a kitchen</h2>
+<p id="sharing"></p>
+<small>Already past the welcome screen? Open Settings, then Sharing.</small>
+</section>
+</div>
+<footer>KitchenOS 1.0.0 (4)<span>Private invitation</span></footer>
+</main>
+<script>
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const params = new URLSearchParams(location.hash.slice(1));
+  const token = params.get("t") || "";
+  const key = params.get("k") || "";
+  if (!/^kos_[A-Za-z0-9_-]{43}$/.test(token) || !/^[A-Za-z0-9_-]{43}$/.test(key)) return;
+  const invite = "kitchenos://join?t=" + token;
+  byId("join").href = invite;
+  byId("title").textContent = "Let’s get set up";
+  byId("intro").textContent = "This link is just for your phone. Keep it private.";
+  byId("sharing").textContent = params.get("r") === "start"
+    ? "Choose Share a kitchen and enter your first name. Tap Share this kitchen. Show the other person the eight-character code under Invite someone."
+    : "Choose Share a kitchen and scroll to Have an invite? Enter the eight-character code from the other phone and tap Join. Check the kitchen name and tap Join kitchen. If you already added food, choose Combine our kitchens to keep it.";
+  byId("steps").hidden = false;
+  byId("copy").onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(invite);
+      byId("copied").textContent = "Copied. Open KitchenOS and tap Paste invite. You can also do this in Settings under This phone.";
+    } catch {
+      byId("copied").textContent = "Copy the full link from your message. Open KitchenOS and tap Paste invite.";
+    }
+  };
+  let download;
+  const button = byId("install"), status = byId("status");
+  button.onclick = async () => {
+    button.disabled = true;
+    status.textContent = "Preparing your download…";
+    try {
+      if (!download) {
+        const raw = Uint8Array.from(atob(key.replace(/-/g,"+").replace(/_/g,"/")+"="), v => v.charCodeAt(0));
+        const secret = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+        const response = await fetch("./app-329e3e5d3094c0286aed.bin", {credentials:"omit", referrerPolicy:"no-referrer", redirect:"error"});
+        if (!response.ok) throw new Error();
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        const plain = await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.subarray(0,12)}, secret, bytes.subarray(12));
+        const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", plain));
+        if (Array.from(digest, v=>v.toString(16).padStart(2,"0")).join("") !== "c05b7d290c23919324c39e470b7fb70a19b9fc1194d8e936741fec55334b4107") throw new Error();
+        download = URL.createObjectURL(new Blob([plain],{type:"application/vnd.android.package-archive"}));
+      }
+      const a = document.createElement("a");
+      a.href = download;
+      a.download = "KitchenOS.apk";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      status.textContent = "Look for KitchenOS.apk in Downloads, then return here to connect.";
+    } catch {
+      status.textContent = "Couldn’t prepare the app. Open the full link in Chrome and try again.";
+    } finally {
+      button.disabled = false;
+    }
+  };
+})();
+</script>
+</body>
+</html>
