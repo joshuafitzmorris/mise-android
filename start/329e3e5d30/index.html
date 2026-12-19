@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-qSQTDO/lVAU2T2bU8nl1oeb9+QL8YWbbaj6GMksYcak='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; connect-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-+fO010YwIJwZ6uTpKtUDb/qVT+/BJj7eqTLw+owdPTc='; base-uri 'none'; form-action 'none'">
 <title>KitchenOS for Android</title>
 <style>
 *{box-sizing:border-box}
@@ -31,12 +31,7 @@ footer{padding:1rem 0;border-top:1px solid #dddeda}
 </head>
 <body>
 <main>
-<header><strong style="color:#22211f;display:flex;align-items:center;gap:6px;font-size:17px"><svg xmlns="http://www.w3.org/2000/svg" width="29" height="29" aria-hidden="true" viewBox="0 0 1024 1024">
-  <path id="leaf" fill="#24221F" d="M480 352 C499 319 493 260 484 239 C473 210 522 199 527 228 L531 248 C579 151 663 121 749 148 C806 166 838 183 885 169 C829 263 739 309 645 287 C575 271 538 276 526 354 Z"/>
-  <path id="fruit" fill="#E84419" d="M505 334 C426 291 332 289 256 354 C190 410 166 489 169 578 C174 736 287 881 427 874 C467 872 479 865 505 865 C531 865 549 873 583 874 C732 879 844 737 845 568 C846 479 817 398 748 346 C678 293 594 290 505 334 Z"/>
-  <path id="hands" fill="#FCF9F3" d="M461 562 L346 469 C317 448 347 405 377 426 L506 519 C514 519 522 521 529 525 L700 415 C724 400 747 437 723 452 L551 563 C552 589 531 610 506 610 C480 610 459 588 461 562 Z"/>
-</svg>
-KitchenOS</strong>Android 8+</header>
+<header><strong style="color:#22211f;display:flex;align-items:center;gap:6px;font-size:17px"><img width="32" height="32" alt="" style="border-radius:7px" src="data:image/jpeg;base64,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">KitchenOS</strong>Android 8+</header>
 <h1 id="title">Your invitation</h1>
 <p id="intro">Open the full private link from your message to set up this phone.</p>
 <div id="steps" hidden>
@@ -59,7 +54,7 @@ KitchenOS</strong>Android 8+</header>
 <small>Already past the welcome screen? Open Settings, then Sharing.</small>
 </section>
 </div>
-<footer>KitchenOS 1.0.0 (4)<span>Private invitation</span></footer>
+<footer>KitchenOS 1.0.0 (5)<span>Private invitation</span></footer>
 </main>
 <script>
 (() => {
@@ -94,12 +89,12 @@ KitchenOS</strong>Android 8+</header>
       if (!download) {
         const raw = Uint8Array.from(atob(key.replace(/-/g,"+").replace(/_/g,"/")+"="), v => v.charCodeAt(0));
         const secret = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
-        const response = await fetch("./app-329e3e5d3094c0286aed.bin", {credentials:"omit", referrerPolicy:"no-referrer", redirect:"error"});
+        const response = await fetch("./app-6f6f17c9fcc7353f72b5.bin", {credentials:"omit", referrerPolicy:"no-referrer", redirect:"error"});
         if (!response.ok) throw new Error();
         const bytes = new Uint8Array(await response.arrayBuffer());
         const plain = await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.subarray(0,12)}, secret, bytes.subarray(12));
         const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", plain));
-        if (Array.from(digest, v=>v.toString(16).padStart(2,"0")).join("") !== "c05b7d290c23919324c39e470b7fb70a19b9fc1194d8e936741fec55334b4107") throw new Error();
+        if (Array.from(digest, v=>v.toString(16).padStart(2,"0")).join("") !== "386f7682716bbef43cc41a6ee3873a10ffac6c201d615143b486efb980fdea35") throw new Error();
         download = URL.createObjectURL(new Blob([plain],{type:"application/vnd.android.package-archive"}));
       }
       const a = document.createElement("a");
