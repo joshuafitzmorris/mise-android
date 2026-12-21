@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow,noarchive">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; connect-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-+fO010YwIJwZ6uTpKtUDb/qVT+/BJj7eqTLw+owdPTc='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; connect-src 'self'; style-src 'unsafe-inline'; script-src 'sha256-KqODBZJlYaeYRDYBmbv1I7PhZyrmBzt8E7iBzXY/Dc8='; base-uri 'none'; form-action 'none'">
 <title>KitchenOS for Android</title>
 <style>
 *{box-sizing:border-box}
@@ -54,7 +54,7 @@ footer{padding:1rem 0;border-top:1px solid #dddeda}
 <small>Already past the welcome screen? Open Settings, then Sharing.</small>
 </section>
 </div>
-<footer>KitchenOS 1.0.0 (5)<span>Private invitation</span></footer>
+<footer>KitchenOS 1.0.0 (8)<span>Private invitation</span></footer>
 </main>
 <script>
 (() => {
@@ -89,12 +89,12 @@ footer{padding:1rem 0;border-top:1px solid #dddeda}
       if (!download) {
         const raw = Uint8Array.from(atob(key.replace(/-/g,"+").replace(/_/g,"/")+"="), v => v.charCodeAt(0));
         const secret = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
-        const response = await fetch("./app-6f6f17c9fcc7353f72b5.bin", {credentials:"omit", referrerPolicy:"no-referrer", redirect:"error"});
+        const response = await fetch("./app-671d25ea5effde05dcf1.bin", {credentials:"omit", referrerPolicy:"no-referrer", redirect:"error"});
         if (!response.ok) throw new Error();
         const bytes = new Uint8Array(await response.arrayBuffer());
         const plain = await crypto.subtle.decrypt({name:"AES-GCM",iv:bytes.subarray(0,12)}, secret, bytes.subarray(12));
         const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", plain));
-        if (Array.from(digest, v=>v.toString(16).padStart(2,"0")).join("") !== "386f7682716bbef43cc41a6ee3873a10ffac6c201d615143b486efb980fdea35") throw new Error();
+        if (Array.from(digest, v=>v.toString(16).padStart(2,"0")).join("") !== "4fea3288bc8dc31c140f5ecbb2b51630001fcdcc3270d48e8748f791d2b20730") throw new Error();
         download = URL.createObjectURL(new Blob([plain],{type:"application/vnd.android.package-archive"}));
       }
       const a = document.createElement("a");
